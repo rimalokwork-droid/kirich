@@ -1,0 +1,1360 @@
+<meta charset="UTF-8">
+<!-- Tilda Zero Block: paste the whole block into an HTML element. -->
+<div id="odds-liquid-prototype" class="odds-lgp">
+  <div class="odds-lgp__stage">
+    <div class="odds-lgp__demo-bar">
+      <button class="odds-lgp__play" type="button" data-play-demo>Запустить прототип</button>
+    </div>
+
+    <div class="odds-lgp__phone-scale">
+    <div class="odds-lgp__phone is-sheet-open" role="application" aria-label="Интерактивный прототип фильтров прогнозов">
+      <header class="odds-lgp__header">
+        <div class="odds-lgp__brand">Odds</div>
+        <button class="odds-lgp__icon-btn odds-lgp__gift-btn" type="button" aria-label="Бонусы">
+          <svg class="odds-lgp__gift-icon" width="18" height="17" viewBox="0 0 18 17" aria-hidden="true" focusable="false">
+            <path d="M0 5h8v12H1a1 1 0 0 1-1-1V5Z" fill="#4ADE80"/>
+            <path d="M10 5h8v11a1 1 0 0 1-1 1h-7V5Z" fill="#4ADE80"/>
+            <path d="M0 3h18v5H0V3Z" fill="#4ADE80"/>
+            <path d="M8 3H5.2C3.8 3 3 2.3 3 1.4 3 .5 3.7 0 4.6 0 6.1 0 7.2 1.3 8 3Z" fill="#4ADE80"/>
+            <path d="M10 3h2.8C14.2 3 15 2.3 15 1.4 15 .5 14.3 0 13.4 0 11.9 0 10.8 1.3 10 3Z" fill="#4ADE80"/>
+            <path d="M8 3h2v14H8V3Z" fill="#fff" opacity=".95"/>
+          </svg>
+        </button>
+        <button class="odds-lgp__icon-btn odds-lgp__search-btn" type="button" aria-label="Поиск">
+          <svg class="odds-lgp__search-icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <circle cx="9.5" cy="9.5" r="7.5" fill="none" stroke="#000" stroke-width="3"/>
+            <path d="M15 15l5 5" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="odds-lgp__menu" type="button" aria-label="Меню">
+          <svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true" focusable="false">
+            <rect width="22" height="3" rx="1.5" fill="#000"/>
+            <rect y="7" width="22" height="3" rx="1.5" fill="#000"/>
+            <rect y="14" width="22" height="3" rx="1.5" fill="#000"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="odds-lgp__screen">
+        <nav class="odds-lgp__breadcrumbs" aria-label="Хлебные крошки">
+          <span>Главная</span><span>/</span><span>Прогнозы</span>
+        </nav>
+
+        <section class="odds-lgp__title-row">
+          <h2>Прогнозы на спорт</h2>
+          <button class="odds-lgp__filter-btn" type="button" data-open-filters>
+            <span class="odds-lgp__filter-icon" aria-hidden="true"></span>
+            <span>Фильтры</span>
+          </button>
+        </section>
+
+        <div class="odds-lgp__tabs" role="tablist" aria-label="Вид спорта">
+          <button class="odds-lgp__tab is-active" type="button">Весь спорт</button>
+          <button class="odds-lgp__tab" type="button"><span>⚽</span>Футбол</button>
+          <button class="odds-lgp__tab" type="button"><span>🏒</span>Хоккей</button>
+          <button class="odds-lgp__tab" type="button"><span>🏀</span>Баскетбол</button>
+        </div>
+
+        <section class="odds-lgp__cards" data-card-list aria-live="polite"></section>
+      </main>
+
+      <div class="odds-lgp__scrim"></div>
+
+      <aside class="odds-lgp__sheet" aria-label="Фильтры прогнозов" aria-hidden="false">
+        <button class="odds-lgp__handle" type="button" data-drag-handle aria-label="Потяните вниз, чтобы скрыть фильтры"></button>
+
+        <div class="odds-lgp__sheet-group">
+          <h3>Сортировка</h3>
+          <div class="odds-lgp__option" data-option-row="sort" data-value="recent">
+            <span>Ближайшие</span>
+            <button class="odds-lgp__switch" type="button" data-filter="sort" data-value="recent" aria-label="Ближайшие" aria-pressed="true">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+          <div class="odds-lgp__option" data-option-row="sort" data-value="today">
+            <span>На сегодня</span>
+            <button class="odds-lgp__switch" type="button" data-filter="sort" data-value="today" aria-label="На сегодня" aria-pressed="false">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+          <div class="odds-lgp__option" data-option-row="sort" data-value="tomorrow">
+            <span>На завтра</span>
+            <button class="odds-lgp__switch" type="button" data-filter="sort" data-value="tomorrow" aria-label="На завтра" aria-pressed="false">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="odds-lgp__divider"></div>
+
+        <div class="odds-lgp__sheet-group">
+          <h3>Вид прогноза</h3>
+          <div class="odds-lgp__option" data-option-row="forecast" data-value="all">
+            <span>Все прогнозы</span>
+            <button class="odds-lgp__switch" type="button" data-filter="forecast" data-value="all" aria-label="Все прогнозы" aria-pressed="true">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+          <div class="odds-lgp__option" data-option-row="forecast" data-value="exclusive">
+            <span>Эксклюзивные</span>
+            <button class="odds-lgp__switch" type="button" data-filter="forecast" data-value="exclusive" aria-label="Эксклюзивные" aria-pressed="false">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+          <div class="odds-lgp__option" data-option-row="forecast" data-value="redaction">
+            <span>От редакции</span>
+            <button class="odds-lgp__switch" type="button" data-filter="forecast" data-value="redaction" aria-label="От редакции" aria-pressed="false">
+              <span class="odds-lgp__switch-track"></span>
+              <span class="odds-lgp__switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #odds-liquid-prototype,
+  #odds-liquid-prototype * {
+    box-sizing: border-box;
+  }
+
+  #odds-liquid-prototype {
+    --lgp-black: #111111;
+    --lgp-text: #212121;
+    --lgp-muted: #7c7c7c;
+    --lgp-border: #f1f1f1;
+    --lgp-panel: #ffffff;
+    --lgp-soft: #f6f6f6;
+    --lgp-blue: #007df1;
+    --lgp-green: #5de3a0;
+    --lgp-green-deep: #27c979;
+    --lgp-red: #f87171;
+    --lgp-radius: 8px;
+    --lgp-scale: 0.78;
+    --lgp-phone-width: 393px;
+    --lgp-phone-height: 760px;
+    --lgp-scaled-width: 307px;
+    --lgp-scaled-height: 593px;
+    font-family: "Proxima Nova", "Inter", Arial, sans-serif;
+    color: var(--lgp-text);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #odds-liquid-prototype button {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .odds-lgp__stage {
+    width: min(100%, var(--lgp-scaled-width));
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    place-items: center;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .odds-lgp__demo-bar {
+    width: min(var(--lgp-scaled-width), 100%);
+    display: block;
+  }
+
+  .odds-lgp__play {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    color: #000;
+    background: linear-gradient(90deg, #27fdf5, #75fd8f);
+    box-shadow: 0 8px 20px rgba(39, 253, 245, 0.18);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 900;
+    -webkit-text-stroke: 0.25px #000;
+    text-shadow: 0.25px 0 0 #000;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .odds-lgp__play:active {
+    transform: scale(0.97);
+    box-shadow: 0 5px 14px rgba(39, 253, 245, 0.16);
+  }
+
+  .odds-lgp__phone {
+    position: relative;
+    width: var(--lgp-phone-width);
+    height: var(--lgp-phone-height);
+    overflow: hidden;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 18px 48px rgba(22, 27, 31, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    isolation: isolate;
+    transform: scale(var(--lgp-scale));
+    transform-origin: top left;
+  }
+
+  .odds-lgp__phone-scale {
+    width: var(--lgp-scaled-width);
+    height: var(--lgp-scaled-height);
+    overflow: visible;
+  }
+
+  .odds-lgp__header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .odds-lgp__brand {
+    margin-right: auto;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: #000;
+  }
+
+  .odds-lgp__icon-btn,
+  .odds-lgp__menu,
+  .odds-lgp__filter-btn {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .odds-lgp__icon-btn {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+
+  .odds-lgp__gift-icon {
+    display: block;
+  }
+
+  .odds-lgp__search-icon {
+    display: block;
+  }
+
+  .odds-lgp__menu {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .odds-lgp__menu svg {
+    display: block;
+  }
+
+  .odds-lgp__screen {
+    height: calc(100% - 60px);
+    overflow: hidden;
+    padding: 16px 16px 28px;
+  }
+
+  .odds-lgp__breadcrumbs {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #666;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 16px;
+  }
+
+  .odds-lgp__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .odds-lgp__title-row h2 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 30px;
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+
+  .odds-lgp__filter-btn {
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: #f9f9f9;
+    color: #333;
+    font-size: 14px;
+    line-height: 20px;
+    flex: 0 0 auto;
+    transition: transform 180ms ease, background 180ms ease;
+  }
+
+  .odds-lgp__filter-btn:active {
+    transform: scale(0.96);
+  }
+
+  .odds-lgp__filter-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background:
+      linear-gradient(#333, #333) 2px 4px / 12px 2px no-repeat,
+      linear-gradient(#333, #333) 5px 8px / 8px 2px no-repeat,
+      linear-gradient(#333, #333) 8px 12px / 4px 2px no-repeat;
+  }
+
+  .odds-lgp__tabs {
+    display: flex;
+    gap: 6px;
+    overflow: auto hidden;
+    margin: 0 -16px 16px 0;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+
+  .odds-lgp__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .odds-lgp__tab {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--lgp-soft);
+    color: #323232;
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+  .odds-lgp__tab.is-active {
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .odds-lgp__cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  .odds-lgp__card {
+    overflow: hidden;
+    border-radius: var(--lgp-radius);
+    background: #fff;
+    box-shadow: 0 9px 10px rgba(0, 0, 0, 0.1);
+    animation: odds-card-in 280ms ease both;
+  }
+
+  @keyframes odds-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .odds-lgp__card-top {
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--lgp-soft);
+    color: #3d3d3d;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .odds-lgp__sport {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .odds-lgp__exclusive {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    padding: 2px 4px;
+    border-radius: 2px;
+    color: var(--lgp-red);
+    background: #fef2f2;
+    font-size: 10px;
+    line-height: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .odds-lgp__time {
+    color: var(--lgp-muted);
+    white-space: nowrap;
+  }
+
+  .odds-lgp__card-body {
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .odds-lgp__match {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .odds-lgp__match h3 {
+    width: 215px;
+    margin: 0 0 8px;
+    color: #000;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .odds-lgp__match p {
+    margin: 0;
+    color: var(--lgp-muted);
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .odds-lgp__teams {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  .odds-lgp__team {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--logo-bg);
+    color: var(--logo-fg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 900;
+    overflow: hidden;
+  }
+
+  .odds-lgp__team::before {
+    content: var(--logo-mark);
+    transform: translateY(-1px);
+  }
+
+  .odds-lgp__logo-red {
+    --logo-bg: linear-gradient(135deg, #ff3f3f 0%, #ff8585 100%);
+    --logo-fg: #fff;
+    --logo-mark: "✦";
+  }
+
+  .odds-lgp__logo-violet {
+    --logo-bg: linear-gradient(135deg, #7355ff 0%, #8d76ff 100%);
+    --logo-fg: #fff;
+    --logo-mark: "✸";
+  }
+
+  .odds-lgp__logo-orange {
+    --logo-bg: linear-gradient(135deg, #ff743f 0%, #ffa36d 100%);
+    --logo-fg: #fff;
+    --logo-mark: "✸";
+  }
+
+  .odds-lgp__logo-purple {
+    --logo-bg: linear-gradient(135deg, #7542d8 0%, #a06bff 100%);
+    --logo-fg: #fff;
+    --logo-mark: "✦";
+  }
+
+  .odds-lgp__logo-yellow {
+    --logo-bg: linear-gradient(135deg, #ffc11a 0%, #ffd148 100%);
+    --logo-fg: #050505;
+    --logo-mark: "★";
+  }
+
+  .odds-lgp__logo-mint {
+    --logo-bg: linear-gradient(135deg, #23d5c7 0%, #78e8dd 100%);
+    --logo-fg: #050505;
+    --logo-mark: "✦";
+  }
+
+  .odds-lgp__logo-black {
+    --logo-bg: linear-gradient(135deg, #222 0%, #4b4b4b 100%);
+    --logo-fg: #fff;
+    --logo-mark: "✦";
+  }
+
+  .odds-lgp__logo-ice {
+    --logo-bg: linear-gradient(135deg, #e8eef7 0%, #f7f9fc 100%);
+    --logo-fg: #050505;
+    --logo-mark: "✸";
+  }
+
+  .odds-lgp__bet {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 8px;
+    background: var(--lgp-soft);
+  }
+
+  .odds-lgp__odd {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .odds-lgp__coef {
+    height: 34px;
+    min-width: 52px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #fff;
+    color: #000;
+    font-size: 15px;
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .odds-lgp__book {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    color: #fff;
+    background: #168cf7;
+    font-weight: 900;
+    font-size: 17px;
+    font-style: italic;
+  }
+
+  .odds-lgp__book.is-red {
+    background: #d91f32;
+  }
+
+  .odds-lgp__cta {
+    color: var(--lgp-blue);
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .odds-lgp__author {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .odds-lgp__person {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .odds-lgp__avatar {
+    width: 38px;
+    height: 38px;
+    display: block;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--avatar-bg);
+    position: relative;
+  }
+
+  .odds-lgp__avatar::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #050505;
+  }
+
+  .odds-lgp__avatar::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 19px;
+    width: 18px;
+    height: 14px;
+    background: #050505;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+
+  .odds-lgp__avatar-mint {
+    --avatar-bg: #04e3c5;
+  }
+
+  .odds-lgp__avatar-ice {
+    --avatar-bg: #eef1f7;
+  }
+
+  .odds-lgp__name {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .odds-lgp__name strong {
+    color: #3d3d3d;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .odds-lgp__role {
+    width: fit-content;
+    padding: 0 6px;
+    border-radius: 2px;
+    color: #19b38f;
+    background: #edfffe;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+  }
+
+  .odds-lgp__role.is-star {
+    color: #03b626;
+    background: #eefff0;
+  }
+
+  .odds-lgp__stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .odds-lgp__profit {
+    padding: 4px 6px;
+    border-radius: 10px;
+    color: #1ec94e;
+    background: #eefff0;
+  }
+
+  .odds-lgp__win {
+    color: #1ec94e;
+  }
+
+  .odds-lgp__lose {
+    color: #dc2626;
+  }
+
+  .odds-lgp__draw {
+    color: #ea7d0c;
+  }
+
+  .odds-lgp__ad {
+    position: relative;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+      radial-gradient(100px 60px at 62% 52%, rgba(32, 201, 111, 0.66), transparent 76%),
+      radial-gradient(80px 50px at 35% 72%, rgba(56, 189, 248, 0.32), transparent 70%),
+      #1b1b1b;
+    color: rgba(56, 189, 248, 0.42);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .odds-lgp__ad::before {
+    content: "Реклама 18+";
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 1px 4px;
+    color: #7c7c7c;
+    background: rgba(0, 0, 0, 0.28);
+    border-bottom-right-radius: 6px;
+    font-size: 11px;
+    line-height: 15px;
+    font-weight: 400;
+  }
+
+  .odds-lgp__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(0, 0, 0, 0.14);
+    transition: opacity 260ms ease;
+  }
+
+  .odds-lgp__sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    min-height: 441px;
+    padding: 10px 16px 30px;
+    border-radius: 24px 24px 0 0;
+    background: #fff;
+    box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.05), 0 12px 34px -10px rgba(0, 0, 0, 0.16);
+    transform: translateY(105%);
+    transition: transform 340ms cubic-bezier(0.2, 0.9, 0.2, 1);
+    touch-action: none;
+    will-change: transform;
+  }
+
+  .odds-lgp__phone.is-sheet-open .odds-lgp__scrim {
+    opacity: 1;
+  }
+
+  .odds-lgp__phone.is-sheet-open .odds-lgp__sheet {
+    transform: translateY(0);
+  }
+
+  .odds-lgp__handle {
+    width: 72px;
+    height: 18px;
+    display: block;
+    margin: -2px auto 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    position: relative;
+  }
+
+  .odds-lgp__handle::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 7px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(190, 190, 190, 0.42);
+  }
+
+  .odds-lgp__handle:active {
+    cursor: grabbing;
+  }
+
+  .odds-lgp__sheet-group {
+    display: grid;
+    gap: 4px;
+  }
+
+  .odds-lgp__sheet-group h3 {
+    margin: 0;
+    padding: 12px 0;
+    color: #212121;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .odds-lgp__option {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #212121;
+    font-size: 15px;
+    line-height: 24px;
+    transition: background 180ms ease;
+  }
+
+  .odds-lgp__option.is-active {
+    background: linear-gradient(90deg, rgba(93, 227, 160, 0.08), rgba(255, 255, 255, 0));
+  }
+
+  .odds-lgp__divider {
+    height: 1px;
+    margin: 18px 0 14px;
+    border-radius: 10px;
+    background: #f4f4f4;
+  }
+
+  .odds-lgp__switch {
+    --switch-x: 0px;
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex: 0 0 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transform: translateZ(0);
+  }
+
+  .odds-lgp__switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.78), transparent 29%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(228, 231, 234, 0.78));
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 -1px 2px rgba(255, 255, 255, 0.92);
+    transition: background 260ms ease, box-shadow 260ms ease;
+  }
+
+  .odds-lgp__switch-thumb {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.98) 0 18%, rgba(255, 255, 255, 0.42) 32%, transparent 58%),
+      rgba(255, 255, 255, 0.76);
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.18),
+      inset 0 2px 8px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 7px rgba(0, 0, 0, 0.08);
+    transform: translateX(var(--switch-x)) scale(1);
+    transition: transform 340ms cubic-bezier(0.22, 1.4, 0.32, 1), box-shadow 260ms ease;
+  }
+
+  .odds-lgp__switch.is-active {
+    --switch-x: 16px;
+  }
+
+  .odds-lgp__switch.is-active .odds-lgp__switch-track {
+    background:
+      radial-gradient(circle at 70% 22%, rgba(255, 255, 255, 0.62), transparent 28%),
+      linear-gradient(135deg, var(--lgp-green), var(--lgp-green-deep));
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 111, 61, 0.18), 0 0 0 1px rgba(39, 201, 121, 0.12);
+  }
+
+  .odds-lgp__switch:active .odds-lgp__switch-thumb,
+  .odds-lgp__switch.is-animating .odds-lgp__switch-thumb {
+    transform: translateX(var(--switch-x)) scale(1.22, 0.9);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.2),
+      inset 0 3px 12px rgba(255, 255, 255, 0.95),
+      inset 0 -5px 11px rgba(0, 0, 0, 0.11);
+  }
+
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById("odds-liquid-prototype");
+    if (!root) return;
+
+    const phone = root.querySelector(".odds-lgp__phone");
+    const sheet = root.querySelector(".odds-lgp__sheet");
+    const dragHandle = root.querySelector("[data-drag-handle]");
+    const cardList = root.querySelector("[data-card-list]");
+    const scenarioLabel = root.querySelector("[data-scenario-label]");
+    const state = { sort: "recent", forecast: "all" };
+    let demoTimer = null;
+
+    const teamLogos = [
+      "odds-lgp__logo-red",
+      "odds-lgp__logo-violet",
+      "odds-lgp__logo-orange",
+      "odds-lgp__logo-purple",
+      "odds-lgp__logo-yellow",
+      "odds-lgp__logo-mint",
+      "odds-lgp__logo-black",
+      "odds-lgp__logo-ice"
+    ];
+
+    const scenarioLogoPairs = {
+      "recent-all": [[0, 1], [2, 3]],
+      "recent-exclusive": [[2, 3], [4, 5]],
+      "recent-redaction": [[4, 5], [6, 7]],
+      "today-all": [[6, 7], [0, 2]],
+      "today-exclusive": [[1, 2], [5, 6]],
+      "today-redaction": [[3, 4], [7, 0]],
+      "tomorrow-all": [[5, 6], [1, 3]],
+      "tomorrow-exclusive": [[7, 0], [2, 4]],
+      "tomorrow-redaction": [[2, 5], [6, 1]]
+    };
+
+    const avatarAssets = ["odds-lgp__avatar-mint", "odds-lgp__avatar-ice"];
+
+    const scenarioAvatarPairs = {
+      "recent-all": [0, 1],
+      "recent-exclusive": [1, 0],
+      "recent-redaction": [0, 0],
+      "today-all": [1, 1],
+      "today-exclusive": [0, 1],
+      "today-redaction": [1, 0],
+      "tomorrow-all": [0, 0],
+      "tomorrow-exclusive": [1, 0],
+      "tomorrow-redaction": [0, 1]
+    };
+
+    const sortMeta = {
+      recent: { label: "Ближайшие", code: "SC-1. Sort recent", day: "20 сен.", time: "14:00" },
+      today: { label: "На сегодня", code: "SC-2. Sort Today", day: "Сегодня", time: "18:30" },
+      tomorrow: { label: "На завтра", code: "SC-3. Sort Tommorow", day: "Завтра", time: "21:45" }
+    };
+
+    const forecastMeta = {
+      all: { label: "Все прогнозы", suffix: "Forecast All", chip: "Все" },
+      exclusive: { label: "Эксклюзивные", suffix: "Forecast Exclusive", chip: "Эксклюзив" },
+      redaction: { label: "От редакции", suffix: "Forecast Redaction", chip: "Редакция" }
+    };
+
+    const cards = [
+      {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "Прогноз на матч Бавария Мюнхен - Манчестер Юнайтед",
+        league: "Ла Лига EA Sports 24/25",
+        teams: [
+          { a: "#ff4545", b: "#ff8a7a", mark: "#ffffff", symbol: "✦" },
+          { a: "#7c5cff", b: "#8f7bff", mark: "#ffffff", symbol: "✸" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Артем Арутюнян",
+        role: "Редакция",
+        type: "redaction"
+      },
+      {
+        sport: "Баскетбол",
+        icon: "🏀",
+        title: "Прогноз на матч Реал Мадрид - Барселона",
+        league: "Евролига 24/25",
+        teams: [
+          { a: "#ff743f", b: "#ffac70", mark: "#ffffff", symbol: "✸" },
+          { a: "#7b45d9", b: "#a46eff", mark: "#ffffff", symbol: "✦" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Артем Арутюнян",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      },
+      {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "Прогноз на матч Ливерпуль - Арсенал",
+        league: "Премьер-лига 24/25",
+        teams: [
+          { a: "#ffbe1a", b: "#ffd04a", mark: "#050505", symbol: "★" },
+          { a: "#27d7c8", b: "#7ee6d9", mark: "#050505", symbol: "✦" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Александр Вишневский",
+        role: "Редакция",
+        type: "redaction"
+      },
+      {
+        sport: "Хоккей",
+        icon: "🏒",
+        title: "Прогноз на матч СКА - Динамо Москва",
+        league: "КХЛ 24/25",
+        teams: [
+          { a: "#222222", b: "#4d4d4d", mark: "#ffffff", symbol: "✦" },
+          { a: "#e8eef7", b: "#f6f8fb", mark: "#050505", symbol: "✸" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Иван Киреев",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      }
+    ];
+
+    const scenarioTopCards = {
+      "recent-all": {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "Бавария Мюнхен - Манчестер Юнайтед: ближайший прогноз дня",
+        league: "Лига чемпионов 24/25",
+        teams: [
+          { a: "#ff4545", b: "#ff8a7a", mark: "#ffffff", symbol: "✦" },
+          { a: "#7c5cff", b: "#8f7bff", mark: "#ffffff", symbol: "✸" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Артем Арутюнян",
+        role: "Редакция",
+        type: "redaction"
+      },
+      "recent-exclusive": {
+        sport: "Баскетбол",
+        icon: "🏀",
+        title: "ЦСКА - Зенит: эксклюзив на ближайший матч",
+        league: "Единая лига ВТБ 24/25",
+        teams: [
+          { a: "#ff743f", b: "#ffac70", mark: "#ffffff", symbol: "✸" },
+          { a: "#7b45d9", b: "#a46eff", mark: "#ffffff", symbol: "✦" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Иван Киреев",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      },
+      "recent-redaction": {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "Ливерпуль - Арсенал: выбор редакции в ближайших",
+        league: "Премьер-лига 24/25",
+        teams: [
+          { a: "#ffbe1a", b: "#ffd04a", mark: "#050505", symbol: "★" },
+          { a: "#27d7c8", b: "#7ee6d9", mark: "#050505", symbol: "✦" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Александр Вишневский",
+        role: "Редакция",
+        type: "redaction"
+      },
+      "today-all": {
+        sport: "Хоккей",
+        icon: "🏒",
+        title: "СКА - Динамо Москва: главный прогноз на сегодня",
+        league: "КХЛ 24/25",
+        teams: [
+          { a: "#222222", b: "#4d4d4d", mark: "#ffffff", symbol: "✦" },
+          { a: "#e8eef7", b: "#f6f8fb", mark: "#050505", symbol: "✸" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Иван Киреев",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      },
+      "today-exclusive": {
+        sport: "Теннис",
+        icon: "🎾",
+        title: "Синнер - Алькарас: эксклюзивный прогноз на сегодня",
+        league: "ATP Finals",
+        teams: [
+          { a: "#27d7c8", b: "#7ee6d9", mark: "#050505", symbol: "✦" },
+          { a: "#ff4545", b: "#ff8a7a", mark: "#ffffff", symbol: "✦" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Михаил Горин",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      },
+      "today-redaction": {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "Интер - Милан: редакционный прогноз на сегодня",
+        league: "Серия А 24/25",
+        teams: [
+          { a: "#7c5cff", b: "#8f7bff", mark: "#ffffff", symbol: "✸" },
+          { a: "#222222", b: "#4d4d4d", mark: "#ffffff", symbol: "✦" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Редакция Odds",
+        role: "Редакция",
+        type: "redaction"
+      },
+      "tomorrow-all": {
+        sport: "Баскетбол",
+        icon: "🏀",
+        title: "Лейкерс - Бостон: ранний прогноз на завтра",
+        league: "NBA Regular Season",
+        teams: [
+          { a: "#ff743f", b: "#ffac70", mark: "#ffffff", symbol: "✸" },
+          { a: "#e8eef7", b: "#f6f8fb", mark: "#050505", symbol: "✸" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Артем Арутюнян",
+        role: "Редакция",
+        type: "redaction"
+      },
+      "tomorrow-exclusive": {
+        sport: "Футбол",
+        icon: "⚽",
+        title: "ПСЖ - Марсель: эксклюзивный прогноз на завтра",
+        league: "Лига 1 24/25",
+        teams: [
+          { a: "#ffbe1a", b: "#ffd04a", mark: "#050505", symbol: "★" },
+          { a: "#7b45d9", b: "#a46eff", mark: "#ffffff", symbol: "✦" }
+        ],
+        book: "F",
+        bookColor: "red",
+        author: "Михаил Горин",
+        role: "Звездный эксперт",
+        type: "exclusive"
+      },
+      "tomorrow-redaction": {
+        sport: "Хоккей",
+        icon: "🏒",
+        title: "Металлург - Ак Барс: редакционный прогноз на завтра",
+        league: "КХЛ 24/25",
+        teams: [
+          { a: "#222222", b: "#4d4d4d", mark: "#ffffff", symbol: "✦" },
+          { a: "#27d7c8", b: "#7ee6d9", mark: "#050505", symbol: "✦" }
+        ],
+        book: "Б",
+        bookColor: "blue",
+        author: "Редакция Odds",
+        role: "Редакция",
+        type: "redaction"
+      }
+    };
+
+    function visibleCards() {
+      const key = `${state.sort}-${state.forecast}`;
+      const top = scenarioTopCards[key];
+      const pool = state.forecast === "all"
+        ? cards
+        : cards.filter((card) => card.type === state.forecast);
+      const support = pool.find((card) => card.title !== top.title) || cards[0];
+      return [top, support].slice(0, 2);
+    }
+
+    function scenarioCode() {
+      if (state.sort === "recent" && state.forecast === "all") return "SC-1.1. Sort recent, Forecast All";
+      if (state.sort === "recent" && state.forecast === "exclusive") return "SC-1.2. Sort recent, Forecast Exclusive";
+      if (state.sort === "recent" && state.forecast === "redaction") return "SC-1.3. Sort recent, Forecast Redaction";
+      if (state.sort === "today" && state.forecast === "all") return "SC-2.1. Sort Today, Forecast All";
+      if (state.sort === "today" && state.forecast === "exclusive") return "SC-2.2. Sort Today, Forecast Exclusive";
+      if (state.sort === "today" && state.forecast === "redaction") return "SC-2.3. Sort recent, Forecast Redaction";
+      if (state.sort === "tomorrow" && state.forecast === "all") return "SC-3.1. Sort Tommorow, Forecast All";
+      if (state.sort === "tomorrow" && state.forecast === "exclusive") return "SC-3.2. Sort Tommorow, Forecast Exclusive";
+      return "SC-3.3. Sort Tommorow, Forecast Redaction";
+    }
+
+    function renderCards() {
+      const when = sortMeta[state.sort];
+      const items = visibleCards();
+      const scenarioKey = `${state.sort}-${state.forecast}`;
+      const logoPairs = scenarioLogoPairs[scenarioKey] || [[0, 1], [2, 3]];
+      const avatarPair = scenarioAvatarPairs[scenarioKey] || [0, 1];
+      cardList.innerHTML = items.map((card, index) => {
+        const isStar = card.role !== "Редакция";
+        const exclusive = card.type === "exclusive" || state.forecast === "exclusive";
+        const logoPair = logoPairs[index] || logoPairs[0];
+        const avatar = avatarAssets[avatarPair[index] ?? avatarPair[0]];
+        return `
+          <article class="odds-lgp__card">
+            <div class="odds-lgp__card-top">
+              <span class="odds-lgp__sport"><span>${card.icon}</span><span>${card.sport}</span>${exclusive ? '<span class="odds-lgp__exclusive">✸ Эксклюзив</span>' : ""}</span>
+              <span class="odds-lgp__time">${when.day} ${when.time}</span>
+            </div>
+            <div class="odds-lgp__card-body">
+              <div class="odds-lgp__match">
+                <div>
+                  <h3>${card.title}</h3>
+                  <p>${card.league}</p>
+                </div>
+                <div class="odds-lgp__teams">
+                  <span class="odds-lgp__team ${teamLogos[logoPair[0]]}"></span>
+                  <span class="odds-lgp__team ${teamLogos[logoPair[1]]}"></span>
+                </div>
+              </div>
+              <div class="odds-lgp__bet">
+                <span class="odds-lgp__odd"><span class="odds-lgp__coef">1.95</span><span class="odds-lgp__book ${card.bookColor === "red" ? "is-red" : ""}">${card.book}</span></span>
+                <a class="odds-lgp__cta" href="#" onclick="return false;">Сделать ставку</a>
+              </div>
+              <div class="odds-lgp__author">
+                <div class="odds-lgp__person">
+                  <span class="odds-lgp__avatar ${avatar}"></span>
+                  <span class="odds-lgp__name"><strong>${card.author}</strong><span class="odds-lgp__role ${isStar ? "is-star" : ""}">${card.role}</span></span>
+                </div>
+                <div class="odds-lgp__stats"><span class="odds-lgp__profit">+70%</span><span class="odds-lgp__win">12+</span><span class="odds-lgp__lose">1-</span><span class="odds-lgp__draw">4=</span></div>
+              </div>
+            </div>
+          </article>
+          ${index === 1 ? '<div class="odds-lgp__ad">Баннер</div>' : ""}
+        `;
+      }).join("");
+    }
+
+    function syncUi() {
+      root.querySelectorAll(".odds-lgp__switch").forEach((button) => {
+        const active = state[button.dataset.filter] === button.dataset.value;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      root.querySelectorAll(".odds-lgp__option").forEach((row) => {
+        row.classList.toggle("is-active", state[row.dataset.optionRow] === row.dataset.value);
+      });
+
+      if (scenarioLabel) {
+        scenarioLabel.textContent = `${scenarioCode()} · ${sortMeta[state.sort].label} · ${forecastMeta[state.forecast].label}`;
+      }
+      renderCards();
+    }
+
+    function setFilter(filter, value, animate = true) {
+      if (!state[filter] || state[filter] === value) return;
+      state[filter] = value;
+      if (animate) {
+        root.querySelectorAll(`.odds-lgp__switch[data-filter="${filter}"]`).forEach((button) => {
+          button.classList.add("is-animating");
+          window.setTimeout(() => button.classList.remove("is-animating"), 360);
+        });
+      }
+      syncUi();
+    }
+
+    function openSheet() {
+      phone.classList.add("is-sheet-open");
+      sheet.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      phone.classList.remove("is-sheet-open");
+      sheet.setAttribute("aria-hidden", "true");
+    }
+
+    function playDemo() {
+      const steps = [
+        ["sort", "recent"],
+        ["forecast", "all"],
+        ["sort", "today"],
+        ["forecast", "exclusive"],
+        ["sort", "tomorrow"],
+        ["forecast", "redaction"],
+        ["sort", "recent"],
+        ["forecast", "all"]
+      ];
+      let index = 0;
+      window.clearInterval(demoTimer);
+      openSheet();
+      demoTimer = window.setInterval(() => {
+        const step = steps[index];
+        setFilter(step[0], step[1], true);
+        index += 1;
+        if (index >= steps.length) {
+          window.clearInterval(demoTimer);
+          demoTimer = null;
+        }
+      }, 760);
+    }
+
+    root.addEventListener("click", (event) => {
+      const open = event.target.closest("[data-open-filters]");
+      const switchButton = event.target.closest(".odds-lgp__switch");
+      const option = event.target.closest(".odds-lgp__option");
+      const play = event.target.closest("[data-play-demo]");
+
+      if (open) openSheet();
+      if (play) playDemo();
+      if (switchButton) setFilter(switchButton.dataset.filter, switchButton.dataset.value);
+      if (option && !switchButton) setFilter(option.dataset.optionRow, option.dataset.value);
+    });
+
+    if (dragHandle) {
+      let dragStartY = 0;
+      let dragDeltaY = 0;
+      let dragging = false;
+
+      dragHandle.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        dragStartY = event.clientY;
+        dragDeltaY = 0;
+        sheet.style.transition = "none";
+        dragHandle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+
+      dragHandle.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        dragDeltaY = Math.max(0, event.clientY - dragStartY);
+        sheet.style.transform = `translateY(${dragDeltaY}px)`;
+      });
+
+      const finishDrag = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = "";
+        sheet.style.transform = "";
+        if (dragDeltaY > 96) closeSheet();
+        else openSheet();
+        if (dragHandle.hasPointerCapture(event.pointerId)) {
+          dragHandle.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      dragHandle.addEventListener("pointerup", finishDrag);
+      dragHandle.addEventListener("pointercancel", finishDrag);
+    }
+
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeSheet();
+    });
+
+    syncUi();
+  })();
+</script>
